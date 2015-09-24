@@ -1,5 +1,3 @@
-# API Documentation
-
 Preliminary API docs for the JSON based REST API.
 
 
