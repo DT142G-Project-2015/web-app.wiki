@@ -1,5 +1,16 @@
+## Info
+
 Preliminary API docs for the JSON based REST API.
 
+
+## Index
+
+[Menu System](#menu-system)
+
+[Order System](#order-system) (Not fully implemented yet)
+
+
+## Menu System
 
 ### Item Resource
 
@@ -39,3 +50,58 @@ Preliminary API docs for the JSON based REST API.
     }
 
 
+
+## Order System
+
+### Order Resource
+
+    /api/order					GET 	Get all orders   (TODO: add filter based on status)
+    /api/order/<id>				GET		Get order
+    /api/order/<id>				POST	Create new order. See (3)
+
+**(3)** Format of JSON POST request for adding an order. Notice that all data should be collected on the client before POSTing it all as one request. Fetching an order using GET gives similar output. 
+
+    {
+        "groups": 
+    	[
+            {
+                "status": "ready",
+                "items": 
+    			[
+                    {
+                        "id": 3
+                    },
+                    {
+                        "id": 1,
+                        "note": { "text": "extra allt" }
+                    }    
+                ]
+            },
+            {
+                "status": "initial",
+                "items": 
+    			[
+                    {
+                        "id": 2,
+                        "note": { "text": "medium rare" }
+                    },
+                    {
+                        "id": 4
+                    }    
+                ]
+            }
+        ]
+    }
+
+
+==== Nothing below this line works yet
+
+### Order / Group Resource
+
+    /api/order/<id>/group/<id>			PUT		Change group status (initial, ready, done)
+
+###Order / Group / Item Resource
+		
+    /api/order/<id>/group/<id>/item			POST	Add new item
+    /api/order/<id>/group/<id>/item/<id>	DELETE 	Remove item
+    /api/order/<id>/group/<id>/item/<id>	PUT		Change item or add/change note
