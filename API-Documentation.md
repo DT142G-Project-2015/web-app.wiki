@@ -57,7 +57,7 @@ Preliminary API docs for the JSON based REST API.
 
     /api/order					GET 	Get all orders   (TODO: add filter based on status)
     /api/order/<id>				GET		Get order
-    /api/order/<id>				POST	Create new order. See (3)
+    /api/order				        POST	Create new order. See (3)
 
 **(3)** Format of JSON POST request for adding an order. Notice that all data should be collected on the client before POSTing it all as one request. Fetching an order using GET gives similar output. 
 
